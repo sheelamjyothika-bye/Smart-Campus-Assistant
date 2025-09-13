@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusInfo Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 30px; }
+    .chatbox { width: 400px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+    #messages { height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }
+    input, button { padding: 10px; margin: 5px 0; width: 100%; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="chatbox">
+    <h2>🎓 CampusInfo Chatbot</h2>
+    <div id="messages"></div>
+    <input type="text" id="userInput" placeholder="Ask about campus...">
+    <button onclick="sendMessage()">Ask</button>
+  </div>
+
+  <script>
+    const messagesDiv = document.getElementById("messages");
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const userText = input.value;
+      if (!userText) return;
+
+      // show user message
+      messagesDiv.innerHTML += `<p><b>You:</b> ${userText}</p>`;
+
+      // bot reply (temporary - static answer)
+      let botReply = "I'm CampusInfo bot. I’ll connect to backend soon!";
+      if (userText.toLowerCase().includes("library")) {
+        botReply = "📚 The library is open Mon-Sat, 9AM–9PM.";
+      } else if (userText.toLowerCase().includes("dining")) {
+        botReply = "🍴 Dining hall serves South Indian, North Indian, and snacks daily.";
+      } else if (userText.toLowerCase().includes("transcript")) {
+        botReply = "📝 Apply for transcripts at Admin Block, Room 204.";
+      }
+
+      messagesDiv.innerHTML += `<p><b>Bot:</b> ${botReply}</p>`;
+      input.value = "";
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  </script>
+</body>
+</html>
